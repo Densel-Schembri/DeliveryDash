@@ -6,9 +6,9 @@ public class Driver : MonoBehaviour
     [SerializeField]
     float initSteer = -45f;
     [SerializeField]
-    float moveSpeed = 10f;
+    float moveSpeed = 0.02f;
     [SerializeField]
-    float rotationSpeed = 25f;
+    float rotationSpeed = 0.2f;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -27,23 +27,23 @@ public class Driver : MonoBehaviour
         if(Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed) //up
         {
             move = 1f; 
-            Debug.Log("W key is pressed");
+           //Debug.Log("W key is pressed");
             // transform.Translate(0, moveSpeed, 0);
         }
         else if(Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed) //down
         {
             move = -1f;
-            Debug.Log("S key is pressed");
+            //Debug.Log("S key is pressed");
         }
         else if(Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) //left
         {
             rotate = 1f;
-            Debug.Log("A key is pressed");
+           //Debug.Log("A key is pressed");
         }
         else if(Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) //right
         {
             rotate = -1f;
-            Debug.Log("D key is pressed");
+            //Debug.Log("D key is pressed");
         }
 
         float moveAmount = moveSpeed * move * Time.deltaTime;
@@ -51,5 +51,10 @@ public class Driver : MonoBehaviour
         
         transform.Rotate(0, 0, rotationAmount);
         transform.Translate(0, moveAmount, 0);
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        Debug.Log("Delivery driver collided with circle");
     }
 }
