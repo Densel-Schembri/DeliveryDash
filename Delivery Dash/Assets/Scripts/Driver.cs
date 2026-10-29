@@ -57,4 +57,10 @@ public class Driver : MonoBehaviour
     {
         Debug.Log("Delivery driver collided with circle");
     }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        Debug.Log("Delivery driver entered trigger object");
+    }
+    
 }
