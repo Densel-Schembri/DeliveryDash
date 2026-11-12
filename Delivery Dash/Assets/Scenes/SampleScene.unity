@@ -1510,8 +1510,8 @@ GameObject:
   - component: {fileID: 1144106023}
   - component: {fileID: 1144106022}
   - component: {fileID: 1144106024}
-  - component: {fileID: 1144106026}
   - component: {fileID: 1144106025}
+  - component: {fileID: 1144106026}
   m_Layer: 0
   m_Name: Delivery Driver
   m_TagString: Untagged
@@ -1636,8 +1636,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!70 &1144106026
-CapsuleCollider2D:
+--- !u!61 &1144106026
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1670,9 +1670,18 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 2}
-  m_Direction: 0
+  m_Offset: {x: 0.1791668, y: -0.017772436}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.0916672, y: 2.6022124}
+  m_EdgeRadius: 0
 --- !u!1 &1231138805
 GameObject:
   m_ObjectHideFlags: 0
