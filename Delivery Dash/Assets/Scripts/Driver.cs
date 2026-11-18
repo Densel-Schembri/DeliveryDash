@@ -14,7 +14,8 @@ public class Driver : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        transform.Rotate(0, 0, initSteer);    
+        transform.Rotate(0, 0, initSteer);  
+        Debug.Log("Game started");  
     }
 
     // Update is called once per frame
