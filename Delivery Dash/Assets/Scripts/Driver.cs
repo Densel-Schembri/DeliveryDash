@@ -36,7 +36,8 @@ public class Driver : MonoBehaviour
             move = -1f;
             //Debug.Log("S key is pressed");
         }
-        else if(Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) //left
+
+        if(Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) //left
         {
             rotate = 1f;
            //Debug.Log("A key is pressed");
