@@ -10,6 +10,7 @@ public class Driver : MonoBehaviour
     [SerializeField]
     float rotationSpeed = 0.2f;
 
+    bool  hasPackage;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -62,7 +63,20 @@ public class Driver : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("Delivery driver entered trigger object");
+        // Debug.Log("Delivery driver entered trigger object");
+
+        if(collision.CompareTag("pickUp"))
+        {
+            Debug.Log("Picked up package");
+            hasPackage = true;
+        }
+
+        if(collision.CompareTag("monster") && hasPackage)
+        {
+            Debug.Log("Delivered to Monster");
+            hasPackage = false;
+            }
+        }
+        
     }
     
-}
