@@ -9,6 +9,8 @@ public class Driver : MonoBehaviour
     float moveSpeed = 0.02f;
     [SerializeField]
     float rotationSpeed = 0.2f;
+    [SerializeField]
+    float destroyDelayTimer = 0.5f;
 
     bool  hasPackage;
 
@@ -65,18 +67,26 @@ public class Driver : MonoBehaviour
     {
         // Debug.Log("Delivery driver entered trigger object");
 
-        if(collision.CompareTag("pickUp"))
+        if(collision.CompareTag("pickUp") && !hasPackage)
         {
             Debug.Log("Picked up package");
             hasPackage = true;
+            GetComponent<ParticleSystem>().Play();
+            Destroy(collision.gameObject, destroyDelayTimer);
+               
+        }
+        else if (collision.CompareTag("pickUp"))
+        {
+            Debug.Log("Already has package");
         }
 
         if(collision.CompareTag("monster") && hasPackage)
         {
             Debug.Log("Delivered to Monster");
             hasPackage = false;
-            }
+            GetComponent<ParticleSystem>().Stop();
         }
+     }
         
-    }
+}
     
