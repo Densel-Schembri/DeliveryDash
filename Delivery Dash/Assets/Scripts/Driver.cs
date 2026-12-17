@@ -14,6 +14,20 @@ public class Driver : MonoBehaviour
 
     bool  hasPackage;
 
+    [SerializeField]
+    AudioClip pickupSFX;
+
+    [SerializeField]
+    [Range(0, 1)]
+    float pickupSFXVolume = 0.5f;
+
+    [SerializeField]
+    AudioClip deliverySFX;
+
+    [SerializeField]
+    [Range(0, 1)]
+    float deliverySFXVolume = 0.5f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -72,6 +86,7 @@ public class Driver : MonoBehaviour
             Debug.Log("Picked up package");
             hasPackage = true;
             GetComponent<ParticleSystem>().Play();
+            AudioSource.PlayClipAtPoint(pickupSFX, Camera.main.transform.position, pickupSFXVolume);
             Destroy(collision.gameObject, destroyDelayTimer);
                
         }
@@ -85,6 +100,7 @@ public class Driver : MonoBehaviour
             Debug.Log("Delivered to Monster");
             hasPackage = false;
             GetComponent<ParticleSystem>().Stop();
+            AudioSource.PlayClipAtPoint(deliverySFX, Camera.main.transform.position, deliverySFXVolume);
         }
      }
         
