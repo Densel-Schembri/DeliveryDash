@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class Driver : MonoBehaviour
 {
@@ -28,6 +29,9 @@ public class Driver : MonoBehaviour
     SpriteRenderer vanSprite;
     [SerializeField]
     float damageFlashDuration = 0.3f;
+    [SerializeField]
+    float gameOverDelay = 2f;
+    bool isGameOver = false;
 
     bool  hasPackage;
 
@@ -59,6 +63,11 @@ public class Driver : MonoBehaviour
     void Update()
     {
         
+        if (isGameOver)
+        {
+            return;
+        }
+
         float move = 0f;
         float rotate = 0f;
 
@@ -107,6 +116,12 @@ public class Driver : MonoBehaviour
 
         CancelInvoke(nameof(ResetColor));
         Invoke(nameof(ResetColor), damageFlashDuration);
+
+        if (health == 0)
+        {
+            isGameOver = true;
+            Invoke(nameof(LoadGameOver), gameOverDelay);
+        }
     }
 
     void ResetColor()
@@ -114,9 +129,19 @@ public class Driver : MonoBehaviour
         vanSprite.color = Color.white;
     }
 
+    void LoadGameOver()
+    {
+        SceneManager.LoadScene("GameOver");
+    }
+
     void OnTriggerEnter2D(Collider2D collision)
     {
         // Debug.Log("Delivery driver entered trigger object");
+
+        if (isGameOver)
+        {
+            return;
+        }
 
         if(collision.CompareTag("pickUp") && !hasPackage)
         {
