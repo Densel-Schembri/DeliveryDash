@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class Driver : MonoBehaviour
 {
@@ -11,6 +12,12 @@ public class Driver : MonoBehaviour
     float rotationSpeed = 0.2f;
     [SerializeField]
     float destroyDelayTimer = 0.5f;
+    [SerializeField]
+    int health = 100;
+    [SerializeField]
+    int collisionDamage = 10;
+    [SerializeField]
+    TMP_Text healthText;
 
     bool  hasPackage;
 
@@ -33,6 +40,8 @@ public class Driver : MonoBehaviour
     {
         transform.Rotate(0, 0, initSteer);  
         Debug.Log("Game started");  
+
+        healthText.text = "HP: " + health;
     }
 
     // Update is called once per frame
@@ -74,7 +83,14 @@ public class Driver : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("Delivery driver collided with circle");
+        health = health - collisionDamage;
+
+        if (health < 0)
+        {
+            health = 0;
+        }
+
+        healthText.text = "HP: " + health;
     }
 
     void OnTriggerEnter2D(Collider2D collision)
