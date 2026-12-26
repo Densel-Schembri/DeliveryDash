@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class Driver : MonoBehaviour
 {
@@ -32,6 +33,12 @@ public class Driver : MonoBehaviour
     [SerializeField]
     float gameOverDelay = 2f;
     bool isGameOver = false;
+    [SerializeField]
+    float speedMultiplier = 2f;
+    [SerializeField]
+    float boostDuration = 5f;
+    float originalSpeed;
+    Coroutine speedBoostCoroutine;
 
     bool  hasPackage;
 
@@ -57,6 +64,8 @@ public class Driver : MonoBehaviour
 
         healthText.text = "HP: " + health;
         scoreText.text = "Score: " + score;
+
+        originalSpeed = moveSpeed;
     }
 
     // Update is called once per frame
@@ -129,6 +138,14 @@ public class Driver : MonoBehaviour
         vanSprite.color = Color.white;
     }
 
+    IEnumerator SpeedBoost()
+    {
+        moveSpeed = originalSpeed * speedMultiplier;
+        yield return new WaitForSeconds(boostDuration);
+        moveSpeed = originalSpeed;
+        speedBoostCoroutine = null;
+    }
+
     void LoadGameOver()
     {
         SceneManager.LoadScene("GameOver");
@@ -150,7 +167,13 @@ public class Driver : MonoBehaviour
             GetComponent<ParticleSystem>().Play();
             AudioSource.PlayClipAtPoint(pickupSFX, Camera.main.transform.position, pickupSFXVolume);
             Destroy(collision.gameObject, destroyDelayTimer);
-               
+
+            if (speedBoostCoroutine != null)
+            {
+                StopCoroutine(speedBoostCoroutine);
+            }
+            
+            speedBoostCoroutine = StartCoroutine(SpeedBoost());
         }
         else if (collision.CompareTag("pickUp"))
         {
