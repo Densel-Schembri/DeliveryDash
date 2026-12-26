@@ -18,6 +18,14 @@ public class Driver : MonoBehaviour
     int collisionDamage = 10;
     [SerializeField]
     TMP_Text healthText;
+    [SerializeField]
+    int score = 0;
+
+    [SerializeField]
+    int deliveryPoints = 10;
+
+    [SerializeField]
+    TMP_Text scoreText;
 
     bool  hasPackage;
 
@@ -42,6 +50,7 @@ public class Driver : MonoBehaviour
         Debug.Log("Game started");  
 
         healthText.text = "HP: " + health;
+        scoreText.text = "Score: " + score;
     }
 
     // Update is called once per frame
@@ -117,6 +126,9 @@ public class Driver : MonoBehaviour
             hasPackage = false;
             GetComponent<ParticleSystem>().Stop();
             AudioSource.PlayClipAtPoint(deliverySFX, Camera.main.transform.position, deliverySFXVolume);
+
+            score = score + deliveryPoints;
+            scoreText.text = "Score: " + score;
         }
      }
         
