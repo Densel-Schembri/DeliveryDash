@@ -20,12 +20,14 @@ public class Driver : MonoBehaviour
     TMP_Text healthText;
     [SerializeField]
     int score = 0;
-
     [SerializeField]
     int deliveryPoints = 10;
-
     [SerializeField]
     TMP_Text scoreText;
+    [SerializeField]
+    SpriteRenderer vanSprite;
+    [SerializeField]
+    float damageFlashDuration = 0.3f;
 
     bool  hasPackage;
 
@@ -100,6 +102,16 @@ public class Driver : MonoBehaviour
         }
 
         healthText.text = "HP: " + health;
+
+        vanSprite.color = Color.red;
+
+        CancelInvoke(nameof(ResetColor));
+        Invoke(nameof(ResetColor), damageFlashDuration);
+    }
+
+    void ResetColor()
+    {
+        vanSprite.color = Color.white;
     }
 
     void OnTriggerEnter2D(Collider2D collision)

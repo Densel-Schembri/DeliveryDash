@@ -37845,6 +37845,8 @@ MonoBehaviour:
   score: 0
   deliveryPoints: 10
   scoreText: {fileID: 627579283}
+  vanSprite: {fileID: 190169673}
+  damageFlashDuration: 0.3
   pickupSFX: {fileID: 8300000, guid: 35c0b0d194ef2d347a8fd90f08fe3c48, type: 3}
   pickupSFXVolume: 0.5
   deliverySFX: {fileID: 8300000, guid: e85d161570ba6034092a7db2ecbdf9e4, type: 3}
